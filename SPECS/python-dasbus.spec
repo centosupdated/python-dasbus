@@ -2,7 +2,7 @@
 
 Name:           python-%{srcname}
 Version:        1.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        DBus library in Python 3
 
 License:        LGPLv2+
@@ -10,6 +10,11 @@ URL:            https://pypi.python.org/pypi/dasbus
 Source0:        %{pypi_source}
 
 BuildArch:      noarch
+
+# Handle all errors of the DBus call
+# https://bugzilla.redhat.com/show_bug.cgi?id=1858757
+Patch0: 0001-Fix-tests-for-handling-DBus-errors-on-the-server-sid.patch
+Patch1: 0002-Handle-all-errors-of-the-DBus-call.patch
 
 %global _description %{expand:
 Dasbus is a DBus library written in Python 3, based on
@@ -28,7 +33,7 @@ Requires:       python3-gobject-base
 %description -n python3-%{srcname} %{_description}
 
 %prep
-%autosetup -n %{srcname}-%{version}
+%autosetup -n %{srcname}-%{version} -p1
 
 %build
 %py3_build
@@ -43,6 +48,8 @@ Requires:       python3-gobject-base
 %{python3_sitelib}/%{srcname}/
 
 %changelog
+* Mon Jul 27 2020 Vendula Poncova <vponcova@redhat.com> - 1.2-2
+- Handle all errors of the DBus call (#1858757) (vponcova)
 * Mon May 18 2020 Vendula Poncova <vponcova@redhat.com> - 1.2-1
 - Replace ABC with ABCMeta (vponcova)
 - Fix typing tests (vponcova)
